@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ألعاب الحروف — Letter Games</title>
+<meta name="description" content="ألعاب مجانية لتعليم الأطفال الحروف العربية والإنجليزية — Free games for children to learn Arabic and English letters">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#7b4fc9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a5a;--muted:#6a5a9a;--card:#fff;--bg1:#fff7d6;--bg2:#ffe0f0;--bg3:#d9c9ff;--accent:#7b4fc9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3eeff;--muted:#c9bdf0;--card:#2c2147;--bg1:#241a3d;--bg2:#2d1f45;--bg3:#1b1430;--accent:#b99bff}}
+:root[data-theme="dark"]{--ink:#f3eeff;--muted:#c9bdf0;--card:#2c2147;--bg1:#241a3d;--bg2:#2d1f45;--bg3:#1b1430;--accent:#b99bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Baloo Bhaijaan 2','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,var(--bg1) 0,var(--bg2) 45%,var(--bg3) 100%) fixed;background-color:var(--bg3);min-height:100vh;padding:24px 16px 40px}
+header{text-align:center;max-width:900px;margin:0 auto 22px}
+h1{font-size:clamp(42px,10vw,80px);font-weight:800;line-height:1.1;color:#fff;text-shadow:0 4px 0 #ff7b29,0 8px 0 #d65a10,0 12px 22px rgba(0,0,0,.2)}
+.sub{font-size:clamp(17px,4vw,22px);font-weight:800;color:var(--muted);margin-top:10px}
+.sub span{display:block;font-size:.85em;direction:ltr}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:980px;margin:0 auto}
+.game{background:var(--card);border-radius:30px;padding:14px 14px 16px;box-shadow:0 8px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;transition:transform .15s;border:4px solid transparent}
+.game:hover,.game:focus-visible{transform:translateY(-4px);border-color:#ffc83d;outline:none}
+.game img{width:100%;max-width:260px;aspect-ratio:1;border-radius:24px;object-fit:cover;background:#eee6ff}
+.game h2{font-size:30px;font-weight:800;margin-top:10px;line-height:1.2}
+.game .en{font-size:18px;color:var(--muted);direction:ltr;font-weight:800}
+.game p{font-size:16px;line-height:1.5;margin:6px 4px 12px;color:var(--ink)}
+.game p.enp{direction:ltr;color:var(--muted);font-size:14px;margin-top:-6px}
+.play{margin-top:auto;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#7ee08a,#2fbf55);color:#fff;font-weight:800;font-size:22px;border-radius:999px;padding:6px 28px;box-shadow:0 5px 0 #22913f}
+.new{position:absolute;margin:-6px 0 0 -6px;background:#ff5277;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 12px}
+.game{position:relative}
+.game .new{top:8px;inset-inline-start:8px;margin:0}
+footer{text-align:center;margin-top:30px;font-weight:800;color:var(--muted);line-height:1.7;font-size:16px}
+footer .en{display:block;direction:ltr;font-size:14px}
+footer a{color:var(--accent)}
+.note{font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ألعاب الحروف</h1>
+  <p class="sub">ألعاب مجانية لتعليم الأطفال الحروف العربية والإنجليزية، بأصوات أطفال، وتعمل على الهاتف والكمبيوتر<span>Free games for children to learn Arabic and English letters — on phones and computers</span></p>
+</header>
+
+<main id="games" aria-live="polite"></main>
+
+<footer>
+  🤍 تصميم: نور الدين صلاح — صدقة جارية عن والديه، غفر الله لهما
+  <span class="en">Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forgive them</span>
+  <p class="note">هذه الصفحة تعرض كل لعبة جديدة تلقائيًا، فاحفظ رابطها وشاركه · This page shows every new game by itself — save and share this one link.</p>
+</footer>
+
+<script>
+'use strict';
+/* The games are read from GitHub: every public repository of the account that has the topic below
+   (and a "homepage" link) shows up here by itself, newest first. The list below is only used if GitHub
+   cannot be reached. Repository description format:  "Arabic name — English name: English text | Arabic text" */
+const USER='Nourmarzouka',TOPIC='nour-kids-games';
+const FALLBACK=[
+ {name:'letter-room-game',created_at:'2026-11-30T16:51:28Z',homepage:'https://nourmarzouka.github.io/letter-room-game/',description:'غرفة الحروف — Letter Room: find things in a 3D room by their first letter | ابحث في غرفة ثلاثية الأبعاد عن الأشياء التي تبدأ بالحرف'},
+ {name:'letter-cars-game',created_at:'2026-11-30T16:03:13Z',homepage:'https://nourmarzouka.github.io/letter-cars-game/',description:'سيارات الحروف — Letter Cars: learn letters, race and upgrade your car | تعلّم الحروف، وتسابق، وطوّر سيارتك'},
+ {name:'letter-city-game',created_at:'2026-11-30T08:41:46Z',homepage:'https://nourmarzouka.github.io/letter-city-game/',description:'مدينة الحروف — Letter City: learn letters and build your own city | تعلّم الحروف، وابنِ مدينتك'},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parse(r){
+  const d=r.description||'',[names,rest='']=d.split(/:\s(.*)/s),[ar,en='']=names.split(/\s—\s/),[enText,arText='']=rest.split(/\s\|\s/);
+  return {ar:ar.trim()||r.name,en:en.trim(),enText:enText.trim(),arText:arText.trim()};
+}
+function render(list){
+  const newest=Date.now()-14*864e5; // games added in the last two weeks get a "new" badge
+  document.getElementById('games').innerHTML=list.map(r=>{
+    const g=parse(r),url=/^https:\/\//.test(r.homepage)?r.homepage.replace(/\/?$/,'/'):`https://${USER.toLowerCase()}.github.io/${r.name}/`;
+    return `<a class="game" href="${esc(url)}">${new Date(r.created_at)>newest?'<span class="new">جديدة · New</span>':''}<img src="${esc(url)}icons/icon-512.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><h2>${esc(g.ar)}</h2><div class="en">${esc(g.en)}</div>${g.arText?`<p>${esc(g.arText)}</p>`:''}${g.enText?`<p class="enp">${esc(g.enText)}</p>`:''}<span class="play">▶ العب · Play</span></a>`;
+  }).join('');
+}
+render(FALLBACK);
+fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=created`,{headers:{Accept:'application/vnd.github+json'}})
+  .then(r=>r.ok?r.json():Promise.reject(r.status))
+  .then(repos=>{
+    const games=repos.filter(r=>!r.private&&!r.archived&&(r.topics||[]).includes(TOPIC)&&r.homepage).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    if(games.length)render(games);
+  }).catch(()=>{}); // offline or GitHub busy: the built-in list stays
+</script>
+</body>
+</html>
