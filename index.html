@@ -69,7 +69,9 @@ function parse(r){
   const d=r.description||'',[names,rest='']=d.split(/:\s(.*)/s),[ar,en='']=names.split(/\s—\s/),[enText,arText='']=rest.split(/\s\|\s/);
   return {ar:ar.trim()||r.name,en:en.trim(),enText:enText.trim(),arText:arText.trim()};
 }
+const FIRST='letter-city-game'; // the first game always comes first; the others follow, newest first
 function render(list){
+  list=[...list].sort((a,b)=>(b.name===FIRST)-(a.name===FIRST)||new Date(b.created_at)-new Date(a.created_at));
   const newest=Date.now()-14*864e5; // games added in the last two weeks get a "new" badge
   document.getElementById('games').innerHTML=list.map(r=>{
     const g=parse(r),url=/^https:\/\//.test(r.homepage)?r.homepage.replace(/\/?$/,'/'):`https://${USER.toLowerCase()}.github.io/${r.name}/`;
